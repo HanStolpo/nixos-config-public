@@ -63,6 +63,8 @@ in
       # neovim probes the terminal for speed at startup and warns when the
       # link is slow; the ssh round trip always trips it, so skip the probe
       NVIM_NOTTYFAST = "1";
+
+      USE_BUCK2 = "1";
     };
 
     # Don't load home manager profile for service logins running commands
@@ -70,6 +72,8 @@ in
     # fresh `bash -l`, so the guard must sit before hm-session-vars.sh,
     # whose nix.sh puts ~/.nix-profile/bin first.
     home.file.".profile".source = lib.mkForce (pkgs.writeText "profile" ''
+      export USE_BUCK2=1
+
       if [ "''${DEV_SHELL_LOGIN:-}" = service ]; then
         command -v dev-shell-service-path >/dev/null && PATH=$(dev-shell-service-path) && export PATH
         return
